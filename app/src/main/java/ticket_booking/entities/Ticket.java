@@ -1,12 +1,15 @@
 package ticket_booking.entities;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class Ticket {
     private String ticketNo;
     private String userId;
     private Train train;
+    private List<Integer>seat;
     private String boardingPoint;
     private String droppingPoint;
     private String timeOfTravel;
@@ -15,10 +18,11 @@ public class Ticket {
 
     }
 
-    public Ticket(String ticketNo, String userId, Train train, String boardingPoint, String droppingPoint, String timeOfTravel) {
+    public Ticket(String ticketNo, String userId, Train train, List<Integer>seat, String boardingPoint, String droppingPoint, String timeOfTravel) {
         this.ticketNo = ticketNo;
         this.userId = userId;
         this.train = train;
+        this.seat = seat;
         this.boardingPoint = boardingPoint;
         this.droppingPoint = droppingPoint;
         this.timeOfTravel = timeOfTravel;
@@ -46,6 +50,14 @@ public class Ticket {
 
     public void setTrain(Train train) {
         this.train = train;
+    }
+
+    public List<Integer> getSeat() {
+           return seat;
+    }
+
+    public void setSeat(List<Integer> seat) {
+        this.seat = seat;
     }
 
     public String getBoardingPoint() {
