@@ -5,8 +5,10 @@ package ticket_booking;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
+import ticket_booking.entities.Train;
 import ticket_booking.entities.User;
 import ticket_booking.services.UserBookingService;
 
@@ -29,14 +31,15 @@ public class App {
 
         Scanner sc  = new Scanner(System.in);
         Integer options = 10;
-        while(options!=6){
+        while(options!=7){
             System.out.println();
             System.out.println("1. Sign In");
             System.out.println("2. Login In");
             System.out.println("3. My Bookings");
             System.out.println("4. Book Seats");
             System.out.println("5. Cancel Ticket");
-            System.out.println("6. Close");
+            System.out.println("6. Change Password");
+            System.out.println("7. Close");
             options = sc.nextInt();
             switch (options) {
                 case 1:
@@ -81,9 +84,22 @@ public class App {
                     userBookingService.myBookings();
                     break;
                     
-                case 4: break;
-                case 5: break;
-                case 6: break;
+                case 4: 
+                    System.out.print("Enter source:");
+                    String source = sc.next();
+                    System.out.print("Enter destination:");
+                    String destination = sc.next();
+                    // List<Train>trainList = userBookingService.bookSeats(source, destination);
+                    userBookingService.bookSeats(source, destination);
+
+                break;
+                case 5: 
+                break;
+                case 6:
+                    userBookingService.changePassword();
+                break;
+
+                case 7: break;
 
                 default: 
                     System.out.println("Invalid Input");
